@@ -3,8 +3,6 @@ import sys
 
 KEYS_WITH_MAYBE_DUPLICATES = {
     "definitions": "id",
-    "mappings": "id",
-    "package_managers": "name",
 }
 
 retcode = 0

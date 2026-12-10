@@ -1,0 +1,56 @@
+# disable autofixing PRs, commenting "pre-commit.ci autofix" on a pull request triggers a autofix
+ci:
+  autofix_prs: false
+repos:
+  # generic verification and formatting
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # standard end of line/end of file cleanup
+      - id: mixed-line-ending
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-merge-conflict
+      - id: check-json
+      - id: pretty-format-json
+        args: [--top-keys, "id,$id,$schema,schema_version,name", --indent=2, --autofix]
+  - repo: meta
+    # see https://pre-commit.com/#meta-hooks
+    hooks:
+      - id: check-hooks-apply
+      - id: check-useless-excludes
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        name: Codespell
+        args: [--write-changes]
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.39.0
+    hooks:
+      # One hook per schema version: data/vN/registry.json is checked against data/vN/registry.schema.json
+      - id: check-jsonschema
+        name: Check JSON Schema (Registry v1)
+        args: [--verbose, --schemafile, data/v1/registry.schema.json]
+        files: ^data/v1/registry\.json$
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    # Ruff version.
+    rev: v0.17.3
+    hooks:
+      # Run the linter.
+      - id: ruff
+        args: [ --fix ]
+      # Run the formatter.
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: sort-dedup
+        name: Prevent duplicate entries and sort
+        language: python
+        entry: python scripts/lint-duplicates-sort.py
+        files: ^data/.*\.json$
+      - id: lint-registry
+        name: Lint central registry
+        language: python
+        entry: python scripts/lint-registry.py
+        files: ^data/v[0-9]+/registry\.json$
