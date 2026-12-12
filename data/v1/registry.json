@@ -180,7 +180,7 @@
       "description": "Compiler for the CUDA language"
     },
     {
-      "id": "pkg:virtual/compiler/cxx",
+      "id": "pkg:virtual/compiler/cpp",
       "description": "Compiler for the C++ language"
     },
     {
@@ -200,7 +200,7 @@
       "description": "Compiler for the Objective C language"
     },
     {
-      "id": "pkg:virtual/compiler/obj-cxx",
+      "id": "pkg:virtual/compiler/obj-cpp",
       "description": "Compiler for the Objective C++ language"
     },
     {
