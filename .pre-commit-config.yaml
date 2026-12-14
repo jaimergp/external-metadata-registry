@@ -44,11 +44,6 @@ repos:
       - id: ruff-format
   - repo: local
     hooks:
-      - id: sort-dedup
-        name: Prevent duplicate entries and sort
-        language: python
-        entry: python scripts/lint-duplicates-sort.py
-        files: ^data/.*\.json$
       - id: lint-registry
         name: Lint central registry
         language: python

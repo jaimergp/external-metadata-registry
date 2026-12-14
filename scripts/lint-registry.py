@@ -6,10 +6,12 @@ exit_code = 0
 
 for path in sys.argv[1:]:
     path = Path(path)
+    if path.parent.name == "v1":
+        continue
     registry = json.loads(path.read_text())
-    for definition in registry["definitions"]:
-        if definition["id"].startswith("pkg:virtual/") and definition.get("provides"):
-            print(f"'{definition['id']}' is a virtual PURL and cannot have 'provides'.")
+    for purl, definition in registry["definitions"].items():
+        if purl.startswith("pkg:virtual/") and definition.get("provides"):
+            print(f"'{purl}' is a virtual PURL and cannot have 'provides'.")
             exit_code = 1
 
 sys.exit(exit_code)

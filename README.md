@@ -17,7 +17,22 @@ Clients (e.g. [`pyproject-external`](https://github.com/jaimergp/pyproject-exter
 - Backwards incompatible changes (e.g. changing the identifier scheme) go into a new `vN+1/` directory:
   bump `SCHEMA_VERSION` in `scripts/schema.py`, regenerate the schema, copy `registry.json` over (updating its `$schema` and `schema_version`), and add the corresponding `check-jsonschema` hook in `.pre-commit-config.yaml`. The previous `vN/` files stay in place so released clients keep working. They are no longer updated, and can be removed once no supported client uses them.
 
-The `scripts/` folder hosts custom linting logic used in the `pre-commit` configuration file.
+> The `scripts/` folder hosts custom linting logic used in the `pre-commit` configuration file.
+
+Once a new version is released, the immediately previous one is kept but will not receive any updates. Any older releases may be removed from the repository without further notice.
+
+#### v2
+
+- Published at `/data/v2/`.
+- `schema_version: 2`
+- `definitions` is a `dict` that maps PURL strings to a `dict` with `description: str` and, optionally, `provides: PURL | list[PURL]`.
+- `urls` was dropped`.
+
+#### v1
+
+- Published at `/data/v1/`. Frozen as of Dec 14th 2026.
+- `schema_version: 1`
+- `definitions` is a `list` of `dict` with `id: PURL`, `description: str` and, optionally, `provides: PURL | list[PURL]` and `urls: str | list[str]`.
 
 ## Design decisions
 
