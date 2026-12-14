@@ -176,12 +176,12 @@
       "description": "Compiler for the C# language."
     },
     {
-      "id": "pkg:virtual/compiler/cuda",
-      "description": "Compiler for the CUDA language"
-    },
-    {
       "id": "pkg:virtual/compiler/cpp",
       "description": "Compiler for the C++ language"
+    },
+    {
+      "id": "pkg:virtual/compiler/cuda",
+      "description": "Compiler for the CUDA language"
     },
     {
       "id": "pkg:virtual/compiler/fortran",
