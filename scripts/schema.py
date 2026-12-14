@@ -28,6 +28,9 @@ NonEmptyString = Annotated[str, Field(min_length=1)]
 
 
 class Definition(BaseModel):
+    """
+    Details for a given upstream PURL.
+    """
     model_config: ConfigDict = ConfigDict(
         extra="forbid",
         use_attribute_docstrings=True,
@@ -71,7 +74,7 @@ class DefinitionListModel(BaseModel):
     )
 
     definitions: dict[PURLField, Definition]
-    "List of PURL definitions currently recognized."
+    "Upstream PURLs currently recognized."
 
 
 def main():

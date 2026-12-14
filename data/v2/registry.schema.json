@@ -4,6 +4,7 @@
   "$defs": {
     "Definition": {
       "additionalProperties": false,
+      "description": "Details for a given upstream PURL.",
       "properties": {
         "description": {
           "default": "",
@@ -56,7 +57,7 @@
       "type": "integer"
     },
     "definitions": {
-      "description": "List of PURL definitions currently recognized.",
+      "description": "Upstream PURLs currently recognized.",
       "patternProperties": {
         "^pkg:.+$": {
           "$ref": "#/$defs/Definition"
