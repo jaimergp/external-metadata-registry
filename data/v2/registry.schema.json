@@ -57,6 +57,7 @@
       "type": "integer"
     },
     "definitions": {
+      "additionalProperties": false,
       "description": "Upstream PURLs currently recognized.",
       "patternProperties": {
         "^pkg:.+$": {

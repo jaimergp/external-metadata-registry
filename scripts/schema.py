@@ -74,7 +74,12 @@ class DefinitionListModel(BaseModel):
         SCHEMA_VERSION, ge=SCHEMA_VERSION, lt=SCHEMA_VERSION + 1
     )
 
-    definitions: dict[PURLField, Definition]
+    definitions: Annotated[
+        dict[PURLField, Definition],
+        # Pydantic exports the key pattern as `patternProperties`, which alone does not
+        # reject keys that fail to match it. Forbid them explicitly.
+        Field(json_schema_extra={"additionalProperties": False}),
+    ]
     "Upstream PURLs currently recognized."
 
 
