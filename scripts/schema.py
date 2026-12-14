@@ -31,6 +31,7 @@ class Definition(BaseModel):
     """
     Details for a given upstream PURL.
     """
+
     model_config: ConfigDict = ConfigDict(
         extra="forbid",
         use_attribute_docstrings=True,
