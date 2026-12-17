@@ -37,13 +37,16 @@ class Definition(BaseModel):
         use_attribute_docstrings=True,
     )
 
+    alias_of: PURLField | None = None
+    """
+    Use this field to annotate an entry as an "alias of" another PURL.
+    If no `alias_of` info is added, the entry is considered canonical.
+    """
     description: str = ""
     "Free-form field to add some details about the package. Allows Markdown."
     provides: PURLField | list[PURLField] | None = None
     """
-    List of identifiers this entry connects to.
-    Useful to annotate aliases or virtual package implementations.
-    If no `provides` info is added, the entry is considered canonical.
+    Virtual PURL(s) this entry "provides".
     MUST NOT be used with `pkg:virtual/` PURLs.
     """
     urls: AnyUrl | list[AnyUrl] | None = None

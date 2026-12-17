@@ -6,6 +6,21 @@
       "additionalProperties": false,
       "description": "Details for a given upstream PURL.",
       "properties": {
+        "alias_of": {
+          "anyOf": [
+            {
+              "minLength": 5,
+              "pattern": "^pkg:.+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Use this field to annotate an entry as an \"alias of\" another PURL.\nIf no `alias_of` info is added, the entry is considered canonical.",
+          "title": "Alias Of"
+        },
         "description": {
           "default": "",
           "description": "Free-form field to add some details about the package. Allows Markdown.",
@@ -32,7 +47,7 @@
             }
           ],
           "default": null,
-          "description": "List of identifiers this entry connects to.\nUseful to annotate aliases or virtual package implementations.\nIf no `provides` info is added, the entry is considered canonical.\nMUST NOT be used with `pkg:virtual/` PURLs.",
+          "description": "Virtual PURL(s) this entry \"provides\".\nMUST NOT be used with `pkg:virtual/` PURLs.",
           "title": "Provides"
         },
         "urls": {

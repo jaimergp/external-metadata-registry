@@ -12,8 +12,8 @@
       "description": "CMake is a cross-platform, open-source build system generator."
     },
     "pkg:generic/cmake?repository_url=https://gitlab.kitware.com/cmake/cmake": {
-      "description": "CMake is a cross-platform, open-source build system generator. With canonical URL.",
-      "provides": "pkg:generic/cmake"
+      "alias_of": "pkg:generic/cmake",
+      "description": "CMake is a cross-platform, open-source build system generator. With canonical URL."
     },
     "pkg:generic/freetype": {
       "description": "FreeType is a freely available software library to render fonts."
@@ -103,24 +103,22 @@
       "description": "A Massively Spiffy Yet Delicately Unobtrusive Compression Library"
     },
     "pkg:github/apache/arrow": {
-      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics",
-      "provides": [
-        "pkg:generic/arrow"
-      ]
+      "alias_of": "pkg:generic/arrow",
+      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics"
     },
     "pkg:github/kitware/cmake": {
-      "description": "CMake is a cross-platform, open-source build system generator. GitHub mirror.",
-      "provides": "pkg:generic/cmake"
+      "alias_of": "pkg:generic/cmake",
+      "description": "CMake is a cross-platform, open-source build system generator. GitHub mirror."
     },
     "pkg:github/llvm/llvm-project": {
-      "description": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies.",
-      "provides": "pkg:generic/llvm"
+      "alias_of": "pkg:generic/llvm",
+      "description": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies."
     },
     "pkg:github/openmathlib/openblas": {
+      "alias_of": "pkg:generic/openblas",
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version.",
       "provides": [
-        "pkg:virtual/interface/blas",
-        "pkg:generic/openblas"
+        "pkg:virtual/interface/blas"
       ]
     },
     "pkg:github/reference-lapack/lapack": {
