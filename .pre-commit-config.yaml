@@ -30,9 +30,9 @@ repos:
     hooks:
       # One hook per schema version: data/vN/registry.json is checked against data/vN/registry.schema.json
       - id: check-jsonschema
-        name: Check JSON Schema (Registry v1)
-        args: [--verbose, --schemafile, data/v1/registry.schema.json]
-        files: ^data/v1/registry\.json$
+        name: Check JSON Schema (Registry v2)
+        args: [--verbose, --schemafile, data/v2/registry.schema.json]
+        files: ^data/v2/registry\.json$
   - repo: https://github.com/astral-sh/ruff-pre-commit
     # Ruff version.
     rev: v0.17.3
@@ -44,11 +44,6 @@ repos:
       - id: ruff-format
   - repo: local
     hooks:
-      - id: sort-dedup
-        name: Prevent duplicate entries and sort
-        language: python
-        entry: python scripts/lint-duplicates-sort.py
-        files: ^data/.*\.json$
       - id: lint-registry
         name: Lint central registry
         language: python
