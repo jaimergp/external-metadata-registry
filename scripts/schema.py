@@ -56,10 +56,6 @@ class Definition(BaseModel):
     Hyperlinks to web locations that provide more information about the definition.
     """
 
-    @property
-    def is_canonical(self):
-        return not self.provides
-
 
 class DefinitionListModel(BaseModel):
     """Canonical list of accepted `pkg:(virtual|generic)/` packages"""
