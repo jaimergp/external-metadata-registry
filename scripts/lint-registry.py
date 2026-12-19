@@ -10,6 +10,7 @@ Each key must be a canonical PURL:
 Entries must reference each other consistently:
 
 - `alias_of` points to another entry, which is canonical (not an alias itself).
+- `pkg:virtual/` entries can only be aliases of `pkg:virtual/` entries.
 - Aliases do not have `provides`: they inherit it from the entry they are an alias of.
 - `provides` only lists `pkg:virtual/` entries, and `pkg:virtual/` entries have no `provides`.
 """
@@ -54,6 +55,17 @@ def lint_references(purl: str, definition: dict, definitions: dict) -> list[str]
             errors.append(
                 f"'{purl}' is an alias of '{alias_of}', which is an alias too. "
                 f"Use '{definitions[alias_of]['alias_of']}' (the root of the subgraph)."
+            )
+        is_virtual = purl.startswith("pkg:virtual/")
+        if is_virtual and not alias_of.startswith("pkg:virtual/"):
+            errors.append(
+                f"'{purl}' is a virtual PURL and can only be an alias of another "
+                f"'pkg:virtual/' entry, not '{alias_of}'."
+            )
+        elif not is_virtual and alias_of.startswith("pkg:virtual/"):
+            errors.append(
+                f"'{purl}' cannot be an alias of virtual '{alias_of}'. "
+                "Use 'provides' in a canonical entry instead."
             )
         if provides:
             errors.append(

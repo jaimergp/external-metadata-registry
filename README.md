@@ -38,6 +38,7 @@ The `scripts/` folder hosts the schema generator and custom linting logic used i
 
 - Keys are canonical PURLs: no version, lowercase namespace and name.
 - A canonical identifier is a `definitions` entry without `alias_of`. An alias points to a canonical entry, never to another alias or itself.
+- `pkg:virtual/` entries can only be aliases of other `pkg:virtual/` entries, and non-virtual entries can't be aliases of `pkg:virtual/` entries (use `provides` instead).
 - Only canonical, non-virtual entries can have `provides` (always `pkg:virtual/` entries). Aliases inherit any `provides` values from their canonical entry.
 - The pre-commit hooks checks most of these, but `pkg:virtual/` names need to be reviewed by hand.
 
