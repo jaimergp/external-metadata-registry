@@ -116,10 +116,7 @@
     },
     "pkg:github/openmathlib/openblas": {
       "alias_of": "pkg:generic/openblas",
-      "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version.",
-      "provides": [
-        "pkg:virtual/interface/blas"
-      ]
+      "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version."
     },
     "pkg:github/reference-lapack/lapack": {
       "description": "LAPACK development repository",
