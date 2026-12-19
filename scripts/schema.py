@@ -43,15 +43,17 @@ class Definition(BaseModel):
     """
     Use this field to annotate an entry as an "alias of" another PURL.
     If no `alias_of` info is added, the entry is considered canonical.
+    The target MUST be a canonical entry of this registry.
     """
     description: str = ""
     "Free-form field to add some details about the package. Allows Markdown."
-    provides: PURLField | list[PURLField] | None = None
+    provides: list[PURLField] | None = None
     """
-    Virtual PURL(s) this entry "provides".
-    MUST NOT be used with `pkg:virtual/` PURLs.
+    Virtual PURLs this entry "provides". They MUST be `pkg:virtual/` entries of this registry.
+    MUST NOT be used with `pkg:virtual/` PURLs, nor with aliases, which inherit the
+    `provides` of the entry they are an alias of.
     """
-    urls: AnyUrl | list[AnyUrl] | None = None
+    urls: list[AnyUrl] | None = None
     """
     Hyperlinks to web locations that provide more information about the definition.
     """

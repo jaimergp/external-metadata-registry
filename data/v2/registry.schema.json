@@ -18,7 +18,7 @@
             }
           ],
           "default": null,
-          "description": "Use this field to annotate an entry as an \"alias of\" another PURL.\nIf no `alias_of` info is added, the entry is considered canonical.",
+          "description": "Use this field to annotate an entry as an \"alias of\" another PURL.\nIf no `alias_of` info is added, the entry is considered canonical.\nThe target MUST be a canonical entry of this registry.",
           "title": "Alias Of"
         },
         "description": {
@@ -29,11 +29,6 @@
         },
         "provides": {
           "anyOf": [
-            {
-              "minLength": 5,
-              "pattern": "^pkg:.+$",
-              "type": "string"
-            },
             {
               "items": {
                 "minLength": 5,
@@ -47,16 +42,11 @@
             }
           ],
           "default": null,
-          "description": "Virtual PURL(s) this entry \"provides\".\nMUST NOT be used with `pkg:virtual/` PURLs.",
+          "description": "Virtual PURLs this entry \"provides\". They MUST be `pkg:virtual/` entries of this registry.\nMUST NOT be used with `pkg:virtual/` PURLs, nor with aliases, which inherit the\n`provides` of the entry they are an alias of.",
           "title": "Provides"
         },
         "urls": {
           "anyOf": [
-            {
-              "format": "uri",
-              "minLength": 1,
-              "type": "string"
-            },
             {
               "items": {
                 "format": "uri",
