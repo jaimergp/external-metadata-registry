@@ -128,6 +128,9 @@
     "pkg:virtual/compiler/c": {
       "description": "Compiler for the C language."
     },
+    "pkg:virtual/compiler/c-plus-plus": {
+      "alias_of": "pkg:virtual/compiler/cpp"
+    },
     "pkg:virtual/compiler/c-sharp": {
       "description": "Compiler for the C# language."
     },
@@ -149,7 +152,7 @@
     "pkg:virtual/compiler/obj-c": {
       "description": "Compiler for the Objective C language"
     },
-    "pkg:virtual/compiler/obj-cpp": {
+    "pkg:virtual/compiler/obj-c-plus-plus": {
       "description": "Compiler for the Objective C++ language"
     },
     "pkg:virtual/compiler/ocaml": {
