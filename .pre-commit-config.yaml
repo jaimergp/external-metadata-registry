@@ -48,4 +48,7 @@ repos:
         name: Lint central registry
         language: python
         entry: python scripts/lint-registry.py
+        additional_dependencies: [packageurl-python]
         files: ^data/v[0-9]+/registry\.json$
+        # v1 is frozen, and its `definitions` are a list
+        exclude: ^data/v1/
