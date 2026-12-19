@@ -47,7 +47,9 @@ def lint_references(purl: str, definition: dict, definitions: dict) -> list[str]
         if alias_of == purl:
             errors.append(f"'{purl}' cannot be an alias of itself.")
         elif alias_of not in definitions:
-            errors.append(f"'{purl}' is an alias of unknown '{alias_of}' (not in registry).")
+            errors.append(
+                f"'{purl}' is an alias of unknown '{alias_of}' (not in registry)."
+            )
         elif definitions[alias_of].get("alias_of"):
             errors.append(
                 f"'{purl}' is an alias of '{alias_of}', which is an alias too. "
