@@ -3,7 +3,7 @@
   "schema_version": "2.0",
   "definitions": {
     "pkg:generic/arrow": {
-      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics"
+      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics."
     },
     "pkg:generic/clang": {
       "description": "Language front-end and tooling infrastructure for languages in the C language family for the LLVM project."
@@ -22,58 +22,58 @@
       "description": "Git is a free and open source distributed version control system."
     },
     "pkg:generic/gmp": {
-      "description": "The GNU Multiple Precision Arithmetic Library"
+      "description": "The GNU Multiple Precision Arithmetic Library."
     },
     "pkg:generic/lcms2": {
-      "description": "Little Color Management System"
+      "description": "Little Color Management System."
     },
     "pkg:generic/libavif": {
-      "description": "Library for encoding and decoding .avif files"
+      "description": "Library for encoding and decoding .avif files."
     },
     "pkg:generic/libffi": {
-      "description": "A portable foreign-function interface library"
+      "description": "A portable foreign-function interface library."
     },
     "pkg:generic/libimagequant": {
-      "description": "Imagequant library converts RGBA images to palette-based 8-bit indexed images, including alpha component"
+      "description": "Imagequant library converts RGBA images to palette-based 8-bit indexed images, including alpha component."
     },
     "pkg:generic/libjpeg": {
-      "description": "Libjpeg is a widely used C library for reading and writing JPEG image files developed by the IJG"
+      "description": "Libjpeg is a widely used C library for reading and writing JPEG image files developed by the IJG."
     },
     "pkg:generic/libpq": {
-      "description": "libpq is a set of library functions that allow client programs to pass queries to the PostgreSQL backend server and to receive the results of these queries"
+      "description": "libpq is a set of library functions that allow client programs to pass queries to the PostgreSQL backend server and to receive the results of these queries."
     },
     "pkg:generic/libraqm": {
-      "description": "Raqm is a small library that encapsulates the logic for complex text layout"
+      "description": "Raqm is a small library that encapsulates the logic for complex text layout."
     },
     "pkg:generic/libsodium": {
-      "description": "A modern, portable, easy to use crypto library"
+      "description": "A modern, portable, easy to use crypto library."
     },
     "pkg:generic/libtiff": {
       "description": "The LibTIFF software provides support for the Tag Image File Format (TIFF), a widely used format for storing image data."
     },
     "pkg:generic/libwebp": {
-      "description": "WebP codec is a library to encode and decode images in WebP format. This package contains the library that can be used in other programs to add WebP support"
+      "description": "WebP codec is a library to encode and decode images in WebP format. This package contains the library that can be used in other programs to add WebP support."
     },
     "pkg:generic/libxcb": {
-      "description": "libxcb provides an interface to the X Window System protocol, which replaces the traditional Xlib interface"
+      "description": "libxcb provides an interface to the X Window System protocol, which replaces the traditional Xlib interface."
     },
     "pkg:generic/libxml2": {
-      "description": "libxml2 is an XML toolkit implemented in C, originally developed for the GNOME Project"
+      "description": "libxml2 is an XML toolkit implemented in C, originally developed for the GNOME Project."
     },
     "pkg:generic/libxslt": {
-      "description": "Libxslt is the XSLT C library developed for the GNOME project. XSLT itself is a an XML language to define transformation for XML"
+      "description": "Libxslt is the XSLT C library developed for the GNOME project. XSLT itself is a an XML language to define transformation for XML."
     },
     "pkg:generic/libyaml": {
-      "description": "A C library for parsing and emitting YAML"
+      "description": "A C library for parsing and emitting YAML."
     },
     "pkg:generic/llvm": {
       "description": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies."
     },
     "pkg:generic/make": {
-      "description": "GNU Make is a tool which controls the generation of executables and other non-source files of a program from the program's source files"
+      "description": "GNU Make is a tool which controls the generation of executables and other non-source files of a program from the program's source files."
     },
     "pkg:generic/ninja": {
-      "description": "A small build system with a focus on speed"
+      "description": "A small build system with a focus on speed."
     },
     "pkg:generic/openblas": {
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version.",
@@ -83,29 +83,29 @@
       ]
     },
     "pkg:generic/openjpeg": {
-      "description": "OpenJPEG is an open-source JPEG 2000 codec written in C language"
+      "description": "OpenJPEG is an open-source JPEG 2000 codec written in C language."
     },
     "pkg:generic/openssl": {
-      "description": "OpenSSL is a robust, commercial-grade, full-featured Open Source Toolkit for the TLS (formerly SSL), DTLS and QUIC (currently client side only) protocols"
+      "description": "OpenSSL is a robust, commercial-grade, full-featured Open Source Toolkit for the TLS (formerly SSL), DTLS and QUIC (currently client side only) protocols."
     },
     "pkg:generic/patch": {
-      "description": "Apply a diff file to an original"
+      "description": "Apply a diff file to an original."
     },
     "pkg:generic/pkg-config": {
-      "description": "pkg-config is a helper tool used when compiling applications and libraries"
+      "description": "pkg-config is a helper tool used when compiling applications and libraries."
     },
     "pkg:generic/python": {
-      "description": "The Python interpreter"
+      "description": "The Python interpreter."
     },
     "pkg:generic/tk": {
-      "description": "Tk is a graphical user interface toolkit that takes developing desktop applications to a higher level than conventional approaches"
+      "description": "Tk is a graphical user interface toolkit that takes developing desktop applications to a higher level than conventional approaches."
     },
     "pkg:generic/zlib": {
-      "description": "A Massively Spiffy Yet Delicately Unobtrusive Compression Library"
+      "description": "A Massively Spiffy Yet Delicately Unobtrusive Compression Library."
     },
     "pkg:github/apache/arrow": {
       "alias_of": "pkg:generic/arrow",
-      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics"
+      "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics."
     },
     "pkg:github/kitware/cmake": {
       "alias_of": "pkg:generic/cmake",
@@ -120,7 +120,7 @@
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version."
     },
     "pkg:github/reference-lapack/lapack": {
-      "description": "LAPACK development repository",
+      "description": "LAPACK development repository.",
       "provides": [
         "pkg:virtual/interface/blas",
         "pkg:virtual/interface/lapack"
@@ -136,52 +136,52 @@
       "description": "Compiler for the C# language."
     },
     "pkg:virtual/compiler/cpp": {
-      "description": "Compiler for the C++ language"
+      "description": "Compiler for the C++ language."
     },
     "pkg:virtual/compiler/cuda": {
-      "description": "Compiler for the CUDA language"
+      "description": "Compiler for the CUDA language."
     },
     "pkg:virtual/compiler/fortran": {
-      "description": "Compiler for the FORTRAN language"
+      "description": "Compiler for the FORTRAN language."
     },
     "pkg:virtual/compiler/go": {
-      "description": "Compiler for the Go language"
+      "description": "Compiler for the Go language."
     },
     "pkg:virtual/compiler/javascript": {
-      "description": "Compiler for the JavaScript language"
+      "description": "Compiler for the JavaScript language."
     },
     "pkg:virtual/compiler/obj-c": {
-      "description": "Compiler for the Objective C language"
+      "description": "Compiler for the Objective C language."
     },
     "pkg:virtual/compiler/obj-c-plus-plus": {
-      "description": "Compiler for the Objective C++ language"
+      "description": "Compiler for the Objective C++ language."
     },
     "pkg:virtual/compiler/ocaml": {
-      "description": "Compiler for the OCaml language"
+      "description": "Compiler for the OCaml language."
     },
     "pkg:virtual/compiler/rust": {
-      "description": "Compiler for the Rust language"
+      "description": "Compiler for the Rust language."
     },
     "pkg:virtual/compiler/swift": {
-      "description": "Compiler for the Swift language"
+      "description": "Compiler for the Swift language."
     },
     "pkg:virtual/compiler/typescript": {
-      "description": "Compiler for the TypeScript language"
+      "description": "Compiler for the TypeScript language."
     },
     "pkg:virtual/compiler/zig": {
-      "description": "Compiler for the Zig language"
+      "description": "Compiler for the Zig language."
     },
     "pkg:virtual/interface/blas": {
-      "description": "Interface for Basic Linear Algebra Subprograms"
+      "description": "Interface for Basic Linear Algebra Subprograms."
     },
     "pkg:virtual/interface/lapack": {
-      "description": "Interface for Linear Algebra PACKage"
+      "description": "Interface for Linear Algebra PACKage."
     },
     "pkg:virtual/interface/mpi": {
-      "description": "Interface for MPI (Message Passing Interface)"
+      "description": "Interface for MPI (Message Passing Interface)."
     },
     "pkg:virtual/interface/openmp": {
-      "description": "Interface for OpenMP multiprocessing"
+      "description": "Interface for OpenMP multiprocessing."
     }
   }
 }
