@@ -78,7 +78,8 @@
     "pkg:generic/openblas": {
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version.",
       "provides": [
-        "pkg:virtual/interface/blas"
+        "pkg:virtual/interface/blas",
+        "pkg:virtual/interface/lapack"
       ]
     },
     "pkg:generic/openjpeg": {
