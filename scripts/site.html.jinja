@@ -25,7 +25,8 @@ code { font-size: .85em; overflow-wrap: anywhere; }
 .container { max-width: 1150px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 30px); }
 
 .header, .hero, footer { color: #fff; }
-.header a, .hero a, footer a { color: inherit; }
+:is(.header, .hero, footer) a { color: inherit; }
+:is(.hero, footer) a:hover { color: inherit; text-decoration-color: #fff6; }
 .header :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: #fff; }
 .header { background: #0073b7; }
 .header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 30px; padding-block: 12px; }
