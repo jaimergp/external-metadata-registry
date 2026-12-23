@@ -3,6 +3,8 @@
 Render the registry as a single, self-contained HTML page in `_site/index.html`.
 """
 
+import os
+import subprocess
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -58,6 +60,18 @@ def collect_groups(registry: DefinitionListModel) -> dict[str, list[dict]]:
     return groups
 
 
+def last_commit() -> tuple[str, str]:
+    "Hash and date (UTC, as YYYY.MM.DD) of the commit the site is built from."
+    output = subprocess.check_output(
+        ["git", "log", "-1", "--format=%H %cd", "--date=format-local:%Y.%m.%d"],
+        cwd=HERE,
+        env={**os.environ, "TZ": "UTC"},
+        text=True,
+    )
+    commit, date = output.split()
+    return commit, date
+
+
 def main():
     registry = DefinitionListModel.model_validate_json(
         (OUTPUT_DIR / "registry.json").read_text(encoding="utf-8")
@@ -73,6 +87,7 @@ def main():
     env.filters["markdown"] = lambda text: Markup(MARKDOWN.renderInline(text))
     env.filters["github_url"] = github_url
     env.filters["group_of"] = group_of
+    commit, date = last_commit()
     html = env.get_template("site.html.jinja").render(
         groups=collect_groups(registry),
         aliases={
@@ -81,6 +96,8 @@ def main():
             if definition.alias_of
         },
         version=SCHEMA_VERSION,
+        commit=commit,
+        date=date,
     )
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "index.html").write_text(html, encoding="utf-8")
