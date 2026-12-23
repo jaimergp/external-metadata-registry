@@ -13,7 +13,6 @@
     },
     "pkg:generic/cmake?repository_url=https://gitlab.kitware.com/cmake/cmake": {
       "alias_of": "pkg:generic/cmake",
-      "description": "CMake is a cross-platform, open-source build system generator. With canonical URL."
     },
     "pkg:generic/freetype": {
       "description": "FreeType is a freely available software library to render fonts."
