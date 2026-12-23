@@ -20,7 +20,7 @@ from external_metadata_registry import V2_REGISTRY
 registry = json.loads(V2_REGISTRY.read_text())
 ```
 
-Package versions follow `YYYY.MM.DD[.MICRO]` (UTC), and are unrelated to `schema_version`. All the schema versions are included in every release. The `release.yml` workflow publishes a new one every day, but only if any `registry.json` or `registry.schema.json` changed since the last release. Run it manually with `force` enabled to release other changes.
+Package versions follow `YYYY.MM.DD` (UTC), and are unrelated to `schema_version`. All the schema versions are included in every release. The `release.yml` workflow publishes a new one every day, but only if any `registry.json` or `registry.schema.json` changed since the last release. Run it manually with `force` enabled to release other changes.
 
 Python constants for old, frozen versions may be deprecated and removed after sufficient time.
 

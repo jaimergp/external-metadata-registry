@@ -44,15 +44,8 @@ jobs:
           fi
 
           # Zero-padded, YYYY.MM.DD
-          today="$(date -u +%Y.%m.%d)"
+          version="$(date -u +%Y.%m.%d)"
 
-          # OPTIONAL: For rare events where we release twice a day?
-          version="$today"
-          micro=0
-          while git rev-parse --quiet --verify "refs/tags/$version" > /dev/null; do
-            micro=$((micro + 1))
-            version="$today.$micro"
-          done
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing $version (previous: ${last:-none})." >> "$GITHUB_STEP_SUMMARY"
       - name: Build sdist and wheel
