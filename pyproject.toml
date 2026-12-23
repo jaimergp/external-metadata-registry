@@ -38,4 +38,3 @@ only-include = ["data", "src"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/external_metadata_registry"]
-
