@@ -6,8 +6,11 @@ platforms = ["linux-64", "osx-64", "osx-arm64", "win-64", "linux-aarch64"]
 version = "0.2.0"
 
 [dependencies]
+jinja2 = ">=3"
+markdown-it-py = ">=3"
 pydantic = ">=2"
 prek = "*"
 
 [tasks]
 schemas = "python scripts/schema.py && prek run --files data/*/*"
+site = "python scripts/build-site.py"
