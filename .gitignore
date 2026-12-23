@@ -146,6 +146,9 @@ venv.bak/
 # mkdocs documentation
 /site
 
+# Output of scripts/build-site.py
+/_site/
+
 # mypy
 .mypy_cache/
 .dmypy.json
