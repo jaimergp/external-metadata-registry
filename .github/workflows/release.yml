@@ -9,11 +9,8 @@ on:
         default: false
   pull_request:
   schedule:
-    # TODO: Pick one
-    # A) Daily
+    # Daily at 04:23
     - cron: "23 4 * * *"
-    # B) Weekly, on Mondays
-    # - cron: "23 4 * * 1"
 
 permissions: {}
 
@@ -46,11 +43,8 @@ jobs:
             exit 0
           fi
 
-          # TODO: Pick one
-          # A) Zero-padded, YYYY.MM.DD
+          # Zero-padded, YYYY.MM.DD
           today="$(date -u +%Y.%m.%d)"
-          # B) Unpadded, YYYY.M.D
-          # today="$(date -u +%Y.%-m.%-d)"
 
           # OPTIONAL: For rare events where we release twice a day?
           version="$today"
