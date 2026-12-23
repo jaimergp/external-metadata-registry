@@ -163,6 +163,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 <footer><div class="container">
   <p>Aliases are other PURLs for the same project. Virtual PURLs describe a capability, such as a compiler or an interface, that several packages can provide.</p>
   <p>This is a prototype and is not affiliated with PyPI. <a href="{{ repo }}/issues">Suggest a change on GitHub</a>.</p>
+  <p>Last updated on {{ date }} (<a href="{{ repo }}/commit/{{ commit }}"><code>{{ commit[:7] }}</code></a>).</p>
 </div></footer>
 <script>
 const MAX_SUGGESTIONS = 8;
