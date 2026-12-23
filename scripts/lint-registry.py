@@ -41,6 +41,26 @@ def lint_key(purl: str) -> list[str]:
     return errors
 
 
+def lint_description(purl: str, definition: dict) -> list[str]:
+    if "description" not in definition:
+        if definition.get("alias_of"):
+            return []
+        return [f"{purl} needs either 'description' or 'alias_of'"]
+    errors = []
+    description = definition["description"]
+    if not description:
+        errors.append(f"Description for '{purl}' cannot be empty")
+    if description != description.strip():
+        errors.append(
+            f"Description for '{purl}' cannot contain leading or trailing whitespace"
+        )
+    if not description.rstrip().endswith((".", "!", "?")):
+        errors.append(
+            f"Description for '{purl}' must end with one of: `.`, `!`, or `?`"
+        )
+    return errors
+
+
 def lint_references(purl: str, definition: dict, definitions: dict) -> list[str]:
     errors = []
     provides = definition.get("provides") or []
@@ -89,6 +109,7 @@ def lint(path: Path) -> list[str]:
     errors = []
     for purl, definition in definitions.items():
         errors.extend(lint_key(purl))
+        errors.extend(lint_description(purl, definition))
         errors.extend(lint_references(purl, definition, definitions))
     return errors
 
