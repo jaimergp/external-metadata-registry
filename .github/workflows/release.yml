@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Release even if the registry and its schemas have not changed
+        type: boolean
+        default: false
+  pull_request:
+  schedule:
+    # TODO: Pick one
+    # A) Daily
+    - cron: "23 4 * * *"
+    # B) Weekly, on Mondays
+    # - cron: "23 4 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  build:
+    if: github.repository == 'jaimergp/external-metadata-registry'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # we need the tags, and the history since the last one
+          persist-credentials: false
+      - name: Compute the next version, if there are changes to release
+        id: version
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          last=$(git describe --tags --abbrev=0 --match "[0-9]*" 2>/dev/null || true)
+          if [[ -n "$last" && "$FORCE" != "true" ]] && git diff --quiet "$last" HEAD -- \
+            'data/*/registry.json' 'data/*/registry.schema.json'
+          then
+            echo "No changes since $last, nothing to release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # TODO: Pick one
+          # A) Zero-padded, YYYY.MM.DD
+          today="$(date -u +%Y.%m.%d)"
+          # B) Unpadded, YYYY.M.D
+          # today="$(date -u +%Y.%-m.%-d)"
+
+          # OPTIONAL: For rare events where we release twice a day?
+          version="$today"
+          micro=0
+          while git rev-parse --quiet --verify "refs/tags/$version" > /dev/null; do
+            micro=$((micro + 1))
+            version="$today.$micro"
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $version (previous: ${last:-none})." >> "$GITHUB_STEP_SUMMARY"
+      - name: Build sdist and wheel
+        if: steps.version.outputs.version
+        env:
+          # The tag is only created after publishing to PyPI, so tell hatch-vcs explicitly
+          SETUPTOOLS_SCM_PRETEND_VERSION: ${{ steps.version.outputs.version }}
+        run: pipx run build
+      - name: Check distributions
+        if: steps.version.outputs.version
+        run: pipx run twine check --strict dist/*
+      - name: Test
+        if: steps.version.outputs.version
+        run: pipx run --spec dist/*.whl python -c "import external_metadata_registry as e, json; print(json.dumps(json.loads(e.V2_REGISTRY), indent=2))"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.version.outputs.version
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: false
+    # TODO: Enable once ready
+    # if: needs.build.outputs.version && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  # Runs last so that a failed upload is not tagged, and hence retried in the next run.
+  tag:
+    # TODO: Enable once ready
+    if: false
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - run: gh release create "$VERSION" --target "$GITHUB_SHA" --generate-notes
