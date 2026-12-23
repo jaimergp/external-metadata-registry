@@ -9,13 +9,28 @@ There's only one schema and one artifact per version, stored as JSON documents i
 - `data/vN/registry.schema.json`: Defines the list of canonical identifiers, their aliases, and the virtual packages they provide.
 - `data/vN/registry.json`: The registry itself.
 
+### Python package
+
+The contents of `data/` are also distributed in PyPI as `external-metadata-registry`. It's a data-only package, with only a few constants in `external_metadata_registry`:
+
+```python
+import json
+from external_metadata_registry import V2_REGISTRY
+
+registry = json.loads(V2_REGISTRY.read_text())
+```
+
+Package versions follow `YYYY.MM.DD` (UTC), and are unrelated to `schema_version`. All the schema versions are included in every release. The `release.yml` workflow publishes a new one every day, but only if any `registry.json` or `registry.schema.json` changed since the last release. Run it manually with `force` enabled to release other changes.
+
+Python constants for old, frozen versions may be deprecated and removed after sufficient time.
+
 ### Versioning
 
 Clients (e.g. [`pyproject-external`](https://github.com/jaimergp/pyproject-external)) fetch these files from this repository's default branch, so their paths are part of the public interface. Schemas and data are versioned together in `data/vN/`, and each file declares its `schema_version` as a `"MAJOR.MINOR"` string, where `MAJOR` is the `N` of its directory. Clients must reject documents with a major version they do not know, and should warn about a newer minor version than the one they know.
 
 - Small fixes (e.g. description typos) don't require a version change.
 - Backwards compatible changes to the schema (e.g. a new optional field) require a bump in `SCHEMA_MINOR_VERSION` in `scripts/schema.py`. Regenerate the schema afterwards.
-- Backwards incompatible changes (e.g. changing the identifier scheme) go into a new `vN+1/` directory: bump `SCHEMA_VERSION` in `scripts/schema.py` (resetting `SCHEMA_MINOR_VERSION` to 0), regenerate the schema, copy `registry.json` over (updating its `$schema` and `schema_version`), and add the corresponding `check-jsonschema` hook in `.pre-commit-config.yaml`. The previous `vN/` files stay in place but are no longer updated, to be removed once no supported client uses them.
+- Backwards incompatible changes (e.g. changing the identifier scheme) go into a new `vN+1/` directory: bump `SCHEMA_VERSION` in `scripts/schema.py` (resetting `SCHEMA_MINOR_VERSION` to 0), regenerate the schema, copy `registry.json` over (updating its `$schema` and `schema_version`), add the corresponding `check-jsonschema` hook in `.pre-commit-config.yaml`, and add the `vN+1` entry point in `pyproject.toml` and constants in `__init__.py`. The previous `vN/` files stay in place but are no longer updated, to be removed once no supported client uses them.
 
 The `scripts/` folder hosts the schema generator and custom linting logic used in the `pre-commit` configuration file.
 
