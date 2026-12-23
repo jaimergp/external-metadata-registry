@@ -60,7 +60,7 @@ class Definition(BaseModel):
 
 
 class DefinitionListModel(BaseModel):
-    """Canonical list of accepted `pkg:(virtual|generic)/` packages"""
+    """List of well-known PURLs"""
 
     model_config: ConfigDict = ConfigDict(
         extra="forbid",
