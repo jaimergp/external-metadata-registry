@@ -2,8 +2,17 @@
   "$schema": "https://raw.githubusercontent.com/jaimergp/external-metadata-registry/main/data/v2/registry.schema.json",
   "schema_version": "2.0",
   "definitions": {
+    "pkg:cargo/fd-find": {
+      "description": "fd is a simple, fast and user-friendly alternative to `find`.",
+      "urls": [
+        "https://github.com/sharkdp/fd"
+      ]
+    },
     "pkg:generic/arrow": {
       "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics."
+    },
+    "pkg:generic/catch2": {
+      "description": "Catch2 is a C++ test framework for unit tests, TDD and BDD."
     },
     "pkg:generic/clang": {
       "description": "Language front-end and tooling infrastructure for languages in the C language family for the LLVM project."
@@ -16,6 +25,9 @@
     },
     "pkg:generic/freetype": {
       "description": "FreeType is a freely available software library to render fonts."
+    },
+    "pkg:generic/gh": {
+      "description": "GitHub's official command line tool."
     },
     "pkg:generic/git": {
       "description": "Git is a free and open source distributed version control system."
@@ -37,6 +49,9 @@
     },
     "pkg:generic/libjpeg": {
       "description": "Libjpeg is a widely used C library for reading and writing JPEG image files developed by the IJG."
+    },
+    "pkg:generic/libpng": {
+      "description": "The official PNG reference library."
     },
     "pkg:generic/libpq": {
       "description": "libpq is a set of library functions that allow client programs to pass queries to the PostgreSQL backend server and to receive the results of these queries."
@@ -74,6 +89,9 @@
     "pkg:generic/ninja": {
       "description": "A small build system with a focus on speed."
     },
+    "pkg:generic/nodejs": {
+      "description": "Node.js is a JavaScript runtime built on the V8 engine."
+    },
     "pkg:generic/openblas": {
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version.",
       "provides": [
@@ -99,12 +117,35 @@
     "pkg:generic/tk": {
       "description": "Tk is a graphical user interface toolkit that takes developing desktop applications to a higher level than conventional approaches."
     },
+    "pkg:generic/valgrind": {
+      "description": "Instrumentation framework for building dynamic analysis tools, including the Memcheck memory error detector."
+    },
+    "pkg:generic/xz": {
+      "description": "XZ Utils, general-purpose data compression software based on the LZMA algorithm."
+    },
     "pkg:generic/zlib": {
       "description": "A Massively Spiffy Yet Delicately Unobtrusive Compression Library."
+    },
+    "pkg:git/git.kernel.org/git": {
+      "alias_of": "pkg:generic/git"
+    },
+    "pkg:github/abiword/enchant": {
+      "description": "Enchant is a spell-checking library that provides a single API on top of several spell-checking backends."
     },
     "pkg:github/apache/arrow": {
       "alias_of": "pkg:generic/arrow",
       "description": "Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics."
+    },
+    "pkg:github/catchorg/catch2": {
+      "alias_of": "pkg:generic/catch2",
+      "description": "Catch2 is a C++ test framework for unit tests, TDD and BDD."
+    },
+    "pkg:github/cli/cli": {
+      "alias_of": "pkg:generic/gh",
+      "description": "GitHub's official command line tool."
+    },
+    "pkg:github/git/git": {
+      "alias_of": "pkg:generic/git"
     },
     "pkg:github/kitware/cmake": {
       "alias_of": "pkg:generic/cmake",
@@ -114,9 +155,20 @@
       "alias_of": "pkg:generic/llvm",
       "description": "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies."
     },
+    "pkg:github/madler/zlib": {
+      "alias_of": "pkg:generic/zlib"
+    },
+    "pkg:github/nodejs/node": {
+      "alias_of": "pkg:generic/nodejs",
+      "description": "Node.js is a JavaScript runtime built on the V8 engine."
+    },
     "pkg:github/openmathlib/openblas": {
       "alias_of": "pkg:generic/openblas",
       "description": "OpenBLAS is an optimized BLAS (Basic Linear Algebra Subprograms) library based on GotoBLAS2 1.13 BSD version."
+    },
+    "pkg:github/pnggroup/libpng": {
+      "alias_of": "pkg:generic/libpng",
+      "description": "The official PNG reference library."
     },
     "pkg:github/reference-lapack/lapack": {
       "description": "LAPACK development repository.",
@@ -124,6 +176,13 @@
         "pkg:virtual/interface/blas",
         "pkg:virtual/interface/lapack"
       ]
+    },
+    "pkg:github/sharkdp/fd": {
+      "alias_of": "pkg:cargo/fd-find"
+    },
+    "pkg:github/tukaani-project/xz": {
+      "alias_of": "pkg:generic/xz",
+      "description": "XZ Utils, general-purpose data compression software based on the LZMA algorithm."
     },
     "pkg:virtual/compiler/c": {
       "description": "Compiler for the C language."
