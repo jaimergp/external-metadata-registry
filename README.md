@@ -42,6 +42,12 @@ The `scripts/` folder hosts the schema generator and custom linting logic used i
 - Only canonical, non-virtual entries can have `provides` (always `pkg:virtual/` entries). Aliases inherit any `provides` values from their canonical entry.
 - The pre-commit hooks checks most of these, but `pkg:virtual/` names need to be reviewed by hand.
 
+## Website
+
+`scripts/build-site.py` renders the latest version of the registry with the template in `scripts/site.html.jinja`. The result is a single HTML file. Run `pixi run site` and open `_site/index.html` to see it locally.
+
+The `site.yml` workflow publishes it to Github Pages on every push to `main`. In pull requests, the workflow run summary links to a preview.
+
 ## Contributing
 
 - Regenerate the schemas with `pixi run schemas` if necessary.

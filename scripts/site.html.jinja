@@ -1,0 +1,360 @@
+{% set repo = "https://github.com/jaimergp/external-metadata-registry" %}
+{% set data = repo ~ "/blob/main/data/v" ~ version %}
+{% macro purl_link(purl) %}
+<a href="#{{ purl | urlencode }}"><code>{{ purl }}</code></a>
+{%- endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External metadata registry</title>
+<meta name="description" content="Well-known PURLs to declare external dependencies in Python projects with PEP 725.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Colors and proportions follow PyPI (https://github.com/pypi/warehouse) */
+:root { --blue: #006dad; --dark-blue: #005487; --text: #464646; --muted: #616161; --border: #d2d2d2; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fdfdfd; color: var(--text); font: 16px/1.5 "Source Sans 3", Helvetica, Arial, sans-serif; }
+a { color: var(--blue); text-underline-offset: .17em; }
+a:hover { color: var(--dark-blue); }
+code { font-size: .85em; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.container { max-width: 1150px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 30px); }
+
+.header, .hero, footer { color: #fff; }
+:is(.header, .hero, footer) a { color: inherit; }
+:is(.hero, footer) a:hover { color: inherit; text-decoration-color: #fff6; }
+.header :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: #fff; }
+.header { background: #0073b7; }
+.header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 30px; padding-block: 12px; }
+.header a { padding-block: 10px; text-decoration: none; }
+.header a:hover { text-decoration: underline; }
+.header .brand { font-size: 22px; font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.hero { background: var(--blue); text-align: center; }
+.hero .container { padding-block: clamp(32px, 5vw, 50px); }
+h1 { max-width: 810px; margin: 0 auto 12px; font-size: clamp(28px, 4vw, 40px); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.hero p { margin: 0 0 28px; }
+.search { position: relative; max-width: 610px; margin: 0 auto; }
+#search { width: 100%; height: 60px; padding: 0 14px; border: 1px solid var(--border); border-radius: 3px; background: #fff; color: var(--text); font: inherit; font-size: 20px; }
+#search::placeholder { color: var(--muted); opacity: 1; }
+#suggestions { position: absolute; z-index: 1; inset: calc(100% + 4px) 0 auto; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: #fff; color: var(--text); text-align: left; list-style: none; box-shadow: 0 4px 12px #0003; }
+#suggestions li { padding: 8px 14px; }
+#suggestions [data-target] { cursor: pointer; }
+#suggestions li + li { border-top: 1px solid #ececec; }
+#suggestions [data-target]:is(:hover, [aria-selected=true]) { background: #eef6fb; }
+#suggestions code { color: var(--blue); font-size: 15px; }
+#suggestions .alias code, article[data-target] h3 { color: var(--muted); }
+#suggestions span { display: block; overflow: hidden; color: var(--muted); font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+
+main { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding-block: 30px 50px; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-size: 18px; font-weight: 600; }
+fieldset label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+fieldset input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); }
+fieldset .toggle { margin-top: 12px; }
+#count { margin: 0 0 8px; }
+summary { margin: 18px 0 4px; padding-block: 6px; cursor: pointer; }
+summary:hover h2 { color: var(--blue); }
+summary .count { margin-left: 4px; color: var(--muted); font-size: 18px; font-weight: 400; }
+h2 { display: inline; font-size: 24px; font-weight: 600; line-height: 1.3; }
+article { margin-bottom: 10px; padding: 14px 18px; border: 1px solid var(--border); background: #fff; scroll-margin-top: 20px; }
+article:target { border-color: var(--blue); background: #eef6fb; }
+h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; font-size: 18px; font-weight: 400; }
+h3 a { text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+h3 button { flex: none; min-height: 32px; padding: 0 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+h3 button:hover { border-color: var(--blue); color: var(--blue); }
+article p { margin: 2px 0 0; }
+dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; }
+dt { grid-column: 1; color: var(--muted); }
+dd { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+
+footer { background: #0070b2; }
+footer .container { padding-block: 30px; }
+footer p { max-width: 75ch; margin: 0 0 8px; }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  fieldset { display: flex; flex-wrap: wrap; column-gap: 20px; }
+  fieldset label, h3 button { min-height: 44px; }
+  fieldset .toggle { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header"><div class="container">
+    <a class="brand" href="#">External metadata registry</a>
+    <nav aria-label="Resources">
+      <a href="{{ data }}/registry.json">JSON</a>
+      <a href="{{ data }}/registry.schema.json">Schema</a>
+      <a href="https://peps.python.org/pep-0725/">PEP 725</a>
+      <a href="{{ repo }}">GitHub</a>
+    </nav>
+  </div></div>
+  <div class="hero"><div class="container">
+    <h1>Find identifiers for the external dependencies of Python projects</h1>
+    <p>Well-known PURLs for compilers, libraries and tools to use in <a href="https://peps.python.org/pep-0725/">PEP 725</a> metadata.</p>
+    <div class="search">
+      <input id="search" type="search" role="combobox" aria-label="Search the registry" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" placeholder="Search names and namespaces" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <ul id="suggestions" role="listbox" aria-label="Matching entries" hidden></ul>
+    </div>
+  </div></div>
+</header>
+<main class="container">
+  <fieldset>
+    <legend>Filter by type</legend>
+    <label><input type="radio" name="group" value="" checked> All</label>
+    {% for group in groups %}
+    <label><input type="radio" name="group" value="{{ group }}"> {{ group }}</label>
+    {% endfor %}
+    <label class="toggle"><input type="checkbox" id="show-aliases"> Show aliases</label>
+  </fieldset>
+  <div>
+    <p id="count" role="status">{{ groups.values() | map("length") | sum }} entries</p>
+    {% for group, entries in groups.items() %}
+    <details open>
+      <summary><h2>{{ group }} <span class="count">{{ entries | length }}</span></h2></summary>
+      {% for entry in entries %}
+      <article id="{{ entry.purl }}" data-group="{{ group }}">
+        <h3>{{ purl_link(entry.purl) }} <button type="button" data-copy="{{ entry.purl }}" aria-label="Copy {{ entry.purl }}">Copy</button></h3>
+        <p>{{ entry.description | markdown }}</p>
+        {% set url = entry.purl | github_url %}
+        {% if entry.provides or entry.provided_by or entry.urls or url %}
+        <dl>
+          {% if entry.provides %}
+          <dt>Provides</dt>
+          {% for purl in entry.provides %}
+          <dd>{{ purl_link(purl) }}</dd>
+          {% endfor %}
+          {% endif %}
+          {% if entry.provided_by %}
+          <dt>Provided by</dt>
+          {% for purl in entry.provided_by %}
+          <dd>{{ purl_link(purl) }}</dd>
+          {% endfor %}
+          {% endif %}
+          {% if entry.urls or url %}
+          <dt>Links</dt>
+          {% for link in ([url] if url else []) + entry.urls %}
+          <dd><a href="{{ link }}">{{ link }}</a></dd>
+          {% endfor %}
+          {% endif %}
+        </dl>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </details>
+    {% endfor %}
+    <details open hidden>
+      <summary><h2>Aliases <span class="count">{{ aliases | length }}</span></h2></summary>
+      {% for purl, target in aliases.items() %}
+      <article id="{{ purl }}" data-group="{{ purl | group_of }}" data-target="{{ target }}">
+        <h3><code>{{ purl }}</code></h3>
+        <p>Alias of {{ purl_link(target) }}</p>
+      </article>
+      {% endfor %}
+    </details>
+  </div>
+</main>
+<footer><div class="container">
+  <p>Aliases are other PURLs for the same project. Virtual PURLs describe a capability, such as a compiler or an interface, that several packages can provide.</p>
+  <p>This is a prototype and is not affiliated with PyPI. <a href="{{ repo }}/issues">Suggest a change on GitHub</a>.</p>
+  <p>Last updated on {{ date }} (<a href="{{ repo }}/commit/{{ commit }}"><code>{{ commit[:7] }}</code></a>).</p>
+</div></footer>
+<script>
+const MAX_SUGGESTIONS = 8;
+const search = document.getElementById("search");
+const suggestions = document.getElementById("suggestions");
+const count = document.getElementById("count");
+const showAliases = document.getElementById("show-aliases");
+const radios = [...document.querySelectorAll("[name=group]")];
+const sections = [...document.querySelectorAll("details")];
+const entries = [...document.querySelectorAll("article")].map((article) => ({
+  article,
+  purl: article.id,
+  // `namespace/name`: the only part of the PURL that is searched
+  path: article.id.replace(/^[^/]*\//, "").replace(/[?#].*/, ""),
+  summary: article.querySelector("p").textContent,
+  // Suggestions for aliases lead to the entry they are an alias of
+  target: article.dataset.target ?? article.id,
+  title: article.querySelector("h3 code"),
+}));
+let active = -1; // index of the highlighted suggestion
+
+// The `pkg:type/` prefix is ignored, so that full PURLs can be pasted
+const queryWords = () => search.value.toLowerCase().split(/\s+/)
+  .map((word) => word.replace(/^pkg:[^/]*\/?/, "")).filter(Boolean);
+const matches = ({ path }, words) => words.every((word) => path.includes(word));
+
+// The PURL as DOM nodes, with the matching substrings in bold
+function emphasize({ purl, path }, words) {
+  const start = purl.indexOf("/") + 1;
+  const bold = new Set();
+  for (const word of words)
+    for (let at = path.indexOf(word); at >= 0; at = path.indexOf(word, at + 1))
+      for (let i = 0; i < word.length; i++) bold.add(start + at + i);
+  const nodes = [];
+  for (let from = 0, to; from < purl.length; from = to) {
+    for (to = from + 1; to < purl.length && bold.has(to) === bold.has(from); to++);
+    const node = bold.has(from) ? document.createElement("b") : new Text();
+    node.textContent = purl.slice(from, to);
+    nodes.push(node);
+  }
+  return nodes;
+}
+
+function updateList() {
+  const words = queryWords();
+  const group = radios.find((radio) => radio.checked).value;
+  let shown = 0;
+  let total = 0;
+  for (const entry of entries) {
+    const { article, title } = entry;
+    const listed = showAliases.checked || !article.dataset.target;
+    article.hidden = !(listed && (!group || group === article.dataset.group) &&
+      matches(entry, words));
+    title.replaceChildren(...emphasize(entry, words));
+    total += listed;
+    shown += !article.hidden;
+  }
+  for (const section of sections) {
+    const listed = section.querySelectorAll("article:not([hidden])").length;
+    section.hidden = !listed;
+    section.querySelector(".count").textContent = listed;
+  }
+  count.textContent = shown === total ? `${total} entries` : `${shown} of ${total} entries`;
+}
+
+function highlight(index) {
+  active = index;
+  [...suggestions.children].forEach((option, i) => option.setAttribute("aria-selected", i === index));
+  if (index < 0) search.removeAttribute("aria-activedescendant");
+  else search.setAttribute("aria-activedescendant", suggestions.children[index].id);
+}
+
+function closeSuggestions() {
+  suggestions.hidden = true;
+  search.setAttribute("aria-expanded", "false");
+  highlight(-1);
+}
+
+function suggest() {
+  const words = queryWords();
+  // Best matches first: start of the name, then anywhere in the name, then in the namespace
+  const rank = ({ path }) => {
+    const at = path.split("/").pop().indexOf(words[0]);
+    return at < 0 ? 2 : Math.min(at, 1);
+  };
+  const found = words.length
+    ? entries.filter((entry) => matches(entry, words))
+        .sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SUGGESTIONS)
+    : [];
+  suggestions.replaceChildren(...found.map((entry, i) => {
+    const option = document.createElement("li");
+    option.id = `suggestion-${i}`;
+    option.role = "option";
+    option.dataset.target = entry.target;
+    option.classList.toggle("alias", entry.target !== entry.purl);
+    const code = document.createElement("code");
+    code.append(...emphasize(entry, words));
+    const span = document.createElement("span");
+    span.textContent = entry.summary;
+    option.append(code, span);
+    return option;
+  }));
+  if (!found.length) {
+    const message = document.createElement("li");
+    message.role = "option";
+    message.ariaDisabled = "true";
+    message.textContent = "No matches";
+    suggestions.append(message);
+  }
+  closeSuggestions();
+  suggestions.hidden = !words.length;
+  search.setAttribute("aria-expanded", String(words.length > 0));
+}
+
+function clearFilters() {
+  search.value = "";
+  radios[0].checked = true;
+  closeSuggestions();
+  updateList();
+}
+
+// Entries must be reachable even if the filters or a collapsed section hide them
+function reveal(purl) {
+  clearFilters();
+  const section = document.getElementById(purl)?.closest("details");
+  if (section) section.open = true;
+}
+
+function goTo(purl) {
+  reveal(purl);
+  search.blur();
+  location.href = `#${encodeURIComponent(purl)}`;
+}
+
+search.addEventListener("input", () => {
+  for (const section of sections) section.open = true; // do not hide results
+  updateList();
+  suggest();
+});
+search.addEventListener("focus", suggest);
+search.addEventListener("blur", closeSuggestions);
+search.addEventListener("keydown", (event) => {
+  if (event.isComposing) return;
+  const options = suggestions.hidden ? 0 : suggestions.querySelectorAll("[data-target]").length;
+  if (event.key === "Enter") {
+    if (active >= 0) {
+      goTo(suggestions.children[active].dataset.target);
+    } else {
+      closeSuggestions();
+      count.scrollIntoView();
+    }
+  } else if (options && event.key === "ArrowDown") {
+    highlight((active + 1) % options);
+  } else if (options && event.key === "ArrowUp") {
+    highlight(active <= 0 ? options - 1 : active - 1);
+  } else if (!suggestions.hidden && event.key === "Escape") {
+    closeSuggestions();
+  } else {
+    return;
+  }
+  event.preventDefault();
+});
+suggestions.addEventListener("mousedown", (event) => event.preventDefault()); // keep the focus
+suggestions.addEventListener("click", ({ target }) => {
+  const option = target.closest("[data-target]");
+  if (option) goTo(option.dataset.target);
+});
+[...radios, showAliases].forEach((input) => input.addEventListener("change", updateList));
+
+document.addEventListener("click", async ({ target }) => {
+  const link = target.closest("a[href^='#']");
+  if (link) reveal(decodeURIComponent(link.hash.slice(1)));
+  const { copy } = target.dataset;
+  if (copy) {
+    await navigator.clipboard.writeText(copy);
+    target.textContent = "Copied!";
+    setTimeout(() => (target.textContent = "Copy"), 1500);
+  }
+});
+
+// For links from other pages, and for the back and forward buttons
+function revealLinked() {
+  const linked = document.querySelector("article:target");
+  if (!linked || linked.checkVisibility()) return;
+  if (linked.dataset.target) showAliases.checked = true;
+  reveal(linked.id);
+  linked.scrollIntoView();
+}
+addEventListener("hashchange", revealLinked);
+addEventListener("load", revealLinked); // `:target` is not available earlier
+updateList(); // browsers may restore form values on reload
+</script>
+</body>
+</html>
