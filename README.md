@@ -30,7 +30,14 @@ Clients (e.g. [`pyproject-external`](https://github.com/jaimergp/pyproject-exter
 
 - Small fixes (e.g. description typos) don't require a version change.
 - Backwards compatible changes to the schema (e.g. a new optional field) require a bump in `SCHEMA_MINOR_VERSION` in `scripts/schema.py`. Regenerate the schema afterwards.
-- Backwards incompatible changes (e.g. changing the identifier scheme) go into a new `vN+1/` directory: bump `SCHEMA_VERSION` in `scripts/schema.py` (resetting `SCHEMA_MINOR_VERSION` to 0), regenerate the schema, copy `registry.json` over (updating its `$schema` and `schema_version`), add the corresponding `check-jsonschema` hook in `.pre-commit-config.yaml`, and add the `vN+1` entry point in `pyproject.toml` and constants in `__init__.py`. The previous `vN/` files stay in place but are no longer updated, to be removed once no supported client uses them.
+- Backwards incompatible changes (e.g. changing the identifier scheme) go into a new `vN+1/` directory:
+  - bump `SCHEMA_VERSION` in `scripts/schema.py` (resetting `SCHEMA_MINOR_VERSION` to 0),
+  - regenerate the schema,
+  - copy `registry.json` over (updating its `$schema` and `schema_version`),
+  - add the corresponding `check-jsonschema` hook in `.pre-commit-config.yaml`,
+  - add `data/vN+1` to `tool.hatch.build.targets.wheel.force-include` in `pyproject.toml`,
+  - and add the `vN+1` constants in `__init__.py`.
+  - The previous `vN/` files stay in place but are no longer updated, to be removed once no supported client uses them.
 
 The `scripts/` folder hosts the schema generator and custom linting logic used in the `pre-commit` configuration file.
 
