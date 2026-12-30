@@ -23,13 +23,6 @@ homepage = "https://github.com/jaimergp/external-metadata-registry"
 "data/v1" = "external_metadata_registry/v1"
 "data/v2" = "external_metadata_registry/v2"
 
-[project.entry-points.external_metadata_registry]
-# Constants defined in __init__.py
-"v1.registry" = "external_metadata_registry:V1_REGISTRY"
-"v1.schema" = "external_metadata_registry:V1_SCHEMA"
-"v2.registry" = "external_metadata_registry:V2_REGISTRY"
-"v2.schema" = "external_metadata_registry:V2_SCHEMA"
-
 [tool.hatch.version]
 source = "vcs"
 
