@@ -17,6 +17,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          pixi-version: v0.87.0
       - run: pixi run site
       - name: Upload preview
         id: preview

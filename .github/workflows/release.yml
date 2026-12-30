@@ -48,29 +48,27 @@ jobs:
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing $version (previous: ${last:-none})." >> "$GITHUB_STEP_SUMMARY"
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: prefix-dev/setup-pixi@v0.11.4
         if: steps.version.outputs.version
         with:
-          # Update both together. This also determines the version of the managed Python.
-          version: "0.14.0"
-          checksum: 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9
-          enable-cache: false
-      - name: Install locked dependencies
-        if: steps.version.outputs.version
-        # --locked fails if uv.lock is not in sync with pyproject.toml
-        run: uv sync --managed-python --locked --only-group release
+          pixi-version: v0.87.0
+          environments: release
+          cache: false # do not reuse files from other workflows in a release
       - name: Build sdist and wheel
         if: steps.version.outputs.version
         env:
           # The tag is only created after publishing to PyPI, so tell hatch-vcs explicitly
           SETUPTOOLS_SCM_PRETEND_VERSION: ${{ steps.version.outputs.version }}
-        run: uv build --no-build-isolation # uses .venv, populated above
+        run: pixi run -e release build
       - name: Check distributions
         if: steps.version.outputs.version
-        run: uv run --no-sync twine check --strict dist/*
+        run: pixi run -e release twine check --strict dist/*
       - name: Test
         if: steps.version.outputs.version
-        run: uv run --managed-python --isolated --no-project --with dist/*.whl python -c "import external_metadata_registry as e, json; print(json.dumps(json.loads(e.V2_REGISTRY.read_text()), indent=2))"
+        run: |
+          pixi run -e release python -m venv "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test/bin/pip" install --no-index --no-deps dist/*.whl
+          "$RUNNER_TEMP/test/bin/python" -c "import external_metadata_registry as e, json; print(json.dumps(json.loads(e.V2_REGISTRY.read_text()), indent=2))"
       - uses: actions/upload-artifact@v7.0.2
         if: steps.version.outputs.version
         with:

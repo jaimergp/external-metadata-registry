@@ -39,13 +39,43 @@ only-include = ["data", "src"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/external_metadata_registry"]
 
-[dependency-groups]
-# Must match build-system.requires, because the release workflow builds without isolation.
-build = ["hatchling>=1.27", "hatch-vcs"]
-# Everything that runs in the release workflow. Pinned in uv.lock.
-release = [{ include-group = "build" }, "twine"]
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64", "linux-aarch64"]
+# Ignore very recent releases, in case they are compromised
+exclude-newer = "7d"
 
-[tool.uv]
-# Only used to lock the groups above. Ignore very recent releases, in case they are compromised.
-default-groups = []
-exclude-newer = "7 days"
+[tool.pixi.dependencies]
+jinja2 = ">=3"
+markdown-it-py = ">=3"
+pydantic = ">=2"
+python = ">=3.11"
+# Linting, see .pre-commit-config.yaml
+check-jsonschema = "*"
+codespell = "*"
+packageurl-python = "*"
+pre-commit-hooks = "*"
+prek = "*"
+ruff = "*"
+
+[tool.pixi.tasks]
+lint = "prek run --all-files"
+lint-registry = "python scripts/lint-registry.py"
+schemas = "python scripts/schema.py && prek run --files data/*/*"
+site = "python scripts/build-site.py"
+
+# Only what's needed to build the Python package. Used in the release workflow.
+[tool.pixi.feature.release.dependencies]
+hatch-vcs = "*"
+hatchling = ">=1.27"
+python = ">=3.11"
+python-build = "*"
+twine = "*"
+
+[tool.pixi.feature.release.tasks]
+# Without isolation, so that the build dependencies are the ones pinned in pixi.lock.
+# It fails if they do not satisfy `build-system.requires`.
+build = "python -m build --no-isolation"
+
+[tool.pixi.environments]
+release = { features = ["release"], no-default-feature = true }
