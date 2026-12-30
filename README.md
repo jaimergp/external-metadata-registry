@@ -44,7 +44,7 @@ The `scripts/` folder hosts the schema generator and custom linting logic used i
 
 ## Website
 
-`scripts/build-site.py` renders the latest version of the registry with the template in `scripts/site.html.jinja`. The result is a single HTML file. Run `pixi run site` and open `_site/index.html` to see it locally.
+`scripts/build-site.py` renders the latest version of the registry with the template in `scripts/site.html.jinja`. The result is a single HTML file, plus the image for social previews. Run `pixi run site` and open `_site/index.html` to see it locally.
 
 The `site.yml` workflow publishes it to Github Pages on every push to `main`. In pull requests, the workflow run summary links to a preview.
 

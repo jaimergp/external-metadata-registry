@@ -1,4 +1,5 @@
 {% set repo = "https://github.com/jaimergp/external-metadata-registry" %}
+{% set site = "https://jaimergp.github.io/external-metadata-registry/" %}
 {% set data = repo ~ "/blob/main/data/v" ~ version %}
 {% macro purl_link(purl) %}
 <a href="#{{ purl | urlencode }}"><code>{{ purl }}</code></a>
@@ -10,6 +11,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>External metadata registry</title>
 <meta name="description" content="Well-known PURLs to declare external dependencies in Python projects with PEP 725.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site }}">
+<meta property="og:title" content="External metadata registry">
+<meta property="og:description" content="Well-known PURLs to declare external dependencies in Python projects with PEP 725.">
+<meta property="og:image" content="{{ site }}social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="External metadata registry: well-known PURLs for PEP 725">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
 <style>

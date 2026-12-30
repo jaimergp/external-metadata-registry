@@ -1,9 +1,12 @@
 #!/usr/bin/env python
 """
-Render the registry as a single, self-contained HTML page in `_site/index.html`.
+Render the registry as a self-contained HTML page in `_site/index.html`.
+
+The image for social previews is copied next to it.
 """
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -14,6 +17,7 @@ from schema import OUTPUT_DIR, SCHEMA_VERSION, DefinitionListModel
 
 HERE = Path(__file__).parent
 SITE_DIR = HERE / ".." / "_site"
+SOCIAL_PREVIEW = HERE / ".." / "assets" / "social-preview.png"
 # Raw HTML in the descriptions is escaped, not rendered
 MARKDOWN = MarkdownIt("commonmark", {"html": False})
 
@@ -101,6 +105,7 @@ def main():
     )
     SITE_DIR.mkdir(exist_ok=True)
     (SITE_DIR / "index.html").write_text(html, encoding="utf-8")
+    shutil.copy(SOCIAL_PREVIEW, SITE_DIR)
 
 
 if __name__ == "__main__":
