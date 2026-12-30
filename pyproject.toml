@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[project]
+name = "external-metadata-registry"
+description = "Registry of well known PURLs for PEP 725 `[external]` metadata"
+readme = "README.md"
+authors = [{ name = "jaimergp", email = "jaimergp@users.noreply.github.com" }]
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+]
+requires-python = ">=3.11"
+dynamic = ["version"]
+
+[project.urls]
+homepage = "https://github.com/jaimergp/external-metadata-registry"
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/v1" = "external_metadata_registry/v1"
+"data/v2" = "external_metadata_registry/v2"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.targets.sdist]
+only-include = ["data", "src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/external_metadata_registry"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64", "win-64", "linux-aarch64"]
+# Ignore very recent releases, in case they are compromised
+exclude-newer = "7d"
+
+[tool.pixi.dependencies]
+jinja2 = ">=3"
+markdown-it-py = ">=3"
+pydantic = ">=2"
+python = ">=3.11"
+# Linting, see .pre-commit-config.yaml
+check-jsonschema = "*"
+codespell = "*"
+packageurl-python = "*"
+pre-commit-hooks = "*"
+prek = "*"
+ruff = "*"
+
+[tool.pixi.tasks]
+lint = "prek run --all-files"
+lint-registry = "python scripts/lint-registry.py"
+schemas = "python scripts/schema.py && prek run --files data/*/*"
+site = "python scripts/build-site.py"
+
+# Only what's needed to build the Python package. Used in the release workflow.
+[tool.pixi.feature.release.dependencies]
+hatch-vcs = "*"
+hatchling = ">=1.27"
+python = ">=3.11"
+python-build = "*"
+twine = "*"
+
+[tool.pixi.feature.release.tasks]
+# Without isolation, so that the build dependencies are the ones pinned in pixi.lock.
+# It fails if they do not satisfy `build-system.requires`.
+build = "python -m build --no-isolation"
+
+[tool.pixi.environments]
+release = { features = ["release"], no-default-feature = true }

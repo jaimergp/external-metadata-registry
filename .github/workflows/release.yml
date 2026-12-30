@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Release even if the registry and its schemas have not changed
+        type: boolean
+        default: false
+  pull_request:
+  schedule:
+    # Daily at 04:23
+    - cron: "23 4 * * *"
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  build:
+    if: github.repository == 'jaimergp/external-metadata-registry'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # we need the tags, and the history since the last one
+          persist-credentials: false
+      - name: Compute the next version, if there are changes to release
+        id: version
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          last=$(git describe --tags --abbrev=0 --match "[0-9]*" 2>/dev/null || true)
+          if [[ -n "$last" && "$FORCE" != "true" ]] && git diff --quiet "$last" HEAD -- \
+            'data/*/registry.json' 'data/*/registry.schema.json'
+          then
+            echo "No changes since $last, nothing to release." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Zero-padded, YYYY.MM.DD
+          version="$(date -u +%Y.%m.%d)"
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $version (previous: ${last:-none})." >> "$GITHUB_STEP_SUMMARY"
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        if: steps.version.outputs.version
+        with:
+          pixi-version: v0.87.0
+          environments: release
+          cache: false # do not reuse files from other workflows in a release
+      - name: Build sdist and wheel
+        if: steps.version.outputs.version
+        env:
+          # The tag is only created after publishing to PyPI, so tell hatch-vcs explicitly
+          SETUPTOOLS_SCM_PRETEND_VERSION: ${{ steps.version.outputs.version }}
+        run: pixi run -e release build
+      - name: Check distributions
+        if: steps.version.outputs.version
+        run: pixi run -e release twine check --strict dist/*
+      - name: Test
+        if: steps.version.outputs.version
+        run: |
+          pixi run -e release python -m venv "$RUNNER_TEMP/test"
+          "$RUNNER_TEMP/test/bin/pip" install --no-index --no-deps dist/*.whl
+          "$RUNNER_TEMP/test/bin/python" -c "import external_metadata_registry as e, json; print(json.dumps(json.loads(e.V2_REGISTRY.read_text()), indent=2))"
+      - uses: actions/upload-artifact@v7.0.2
+        if: steps.version.outputs.version
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: false
+    # TODO: Enable once ready
+    # if: needs.build.outputs.version && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write # for Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+
+  # Runs last so that a failed upload is not tagged, and hence retried in the next run.
+  tag:
+    # TODO: Enable once ready
+    if: false
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - run: gh release create "$VERSION" --target "$GITHUB_SHA" --generate-notes
