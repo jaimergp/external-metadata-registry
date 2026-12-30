@@ -6,10 +6,21 @@ on:
 permissions:
   contents: read
 jobs:
-  lockfile:
+  gh-actions-lock:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: github/gh-actions-lock@verify/v0.5.1
+
+  pre-commit:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          pixi-version: v0.87.0
+      - run: pixi run lint --show-diff-on-failure

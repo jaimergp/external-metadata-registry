@@ -66,6 +66,7 @@ The `site.yml` workflow publishes it to Github Pages on every push to `main`. In
 ## Contributing
 
 - Regenerate the schemas with `pixi run schemas` if necessary.
+- Run the `pre-commit` hooks with `pixi run lint`, or `pixi run prek install` to run them on every commit. Their tools are pinned in `pixi.lock`. Run `pixi update` to update them.
 - The Python dependencies of the release workflow are pinned in `uv.lock`. Run `uv lock` after changing the dependency groups in `pyproject.toml`, or `uv lock --upgrade` to update all the pins. The `build` group must match `build-system.requires`, which is checked in `pre-commit`.
 
 ## Related projects

@@ -1,59 +1,78 @@
-# disable autofixing PRs, commenting "pre-commit.ci autofix" on a pull request triggers a autofix
-ci:
-  autofix_prs: false
+# All the tools come from the pixi environment, so they are pinned in pixi.lock
 repos:
-  # generic verification and formatting
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
-    hooks:
-      # standard end of line/end of file cleanup
-      - id: mixed-line-ending
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
-      - id: check-merge-conflict
-      - id: check-json
-      - id: pretty-format-json
-        args: [--top-keys, "id,$id,$schema,schema_version,name", --indent=2, --autofix]
   - repo: meta
     # see https://pre-commit.com/#meta-hooks
     hooks:
       - id: check-hooks-apply
       - id: check-useless-excludes
-  - repo: https://github.com/codespell-project/codespell
-    rev: v2.4.3
+  - repo: local
     hooks:
+      # generic verification and formatting
+      - id: mixed-line-ending
+        name: mixed line ending
+        entry: pixi run mixed-line-ending
+        language: system
+        types: [text]
+      - id: end-of-file-fixer
+        name: fix end of files
+        entry: pixi run end-of-file-fixer
+        language: system
+        types: [text]
+      - id: trailing-whitespace
+        name: trim trailing whitespace
+        entry: pixi run trailing-whitespace-fixer
+        language: system
+        types: [text]
+      - id: check-merge-conflict
+        name: check for merge conflicts
+        entry: pixi run check-merge-conflict --assume-in-merge
+        language: system
+        types: [text]
+      - id: check-json
+        name: check json
+        entry: pixi run check-json
+        language: system
+        types: [json]
+      - id: pretty-format-json
+        name: pretty format json
+        entry: pixi run pretty-format-json
+        args: [--top-keys, "id,$id,$schema,schema_version,name", --indent=2, --autofix]
+        language: system
+        types: [json]
       - id: codespell
         name: Codespell
+        entry: pixi run codespell
         args: [--write-changes]
-  - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.40.0
-    hooks:
+        language: system
+        types: [text]
       # One hook per schema version: data/vN/registry.json is checked against data/vN/registry.schema.json
       - id: check-jsonschema
         name: Check JSON Schema (Registry v2)
+        entry: pixi run check-jsonschema
         args: [--verbose, --schemafile, data/v2/registry.schema.json]
+        language: system
         files: ^data/v2/registry\.json$
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.17.8
-    hooks:
-      # Run the linter.
       - id: ruff
-        args: [ --fix ]
-      # Run the formatter.
+        name: ruff check
+        entry: pixi run ruff check --fix --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: ruff-format
-  - repo: local
-    hooks:
+        name: ruff format
+        entry: pixi run ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: lint-registry
         name: Lint central registry
-        language: python
-        entry: python scripts/lint-registry.py
-        additional_dependencies: [packageurl-python]
+        entry: pixi run lint-registry
+        language: system
         files: ^data/v[0-9]+/registry\.json$
         # v1 is frozen, and its `definitions` are a list
         exclude: ^data/v1/
       - id: lint-build-requires
         name: Lint build requirements
-        language: python
-        entry: python scripts/lint-build-requires.py
+        entry: pixi run lint-build-requires
+        language: system
         files: ^pyproject\.toml$
