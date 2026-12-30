@@ -1,4 +1,4 @@
-name: verify-lockfile
+name: Verify
 on:
   pull_request:
   push:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  lockfile:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v7.0.1
