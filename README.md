@@ -60,6 +60,7 @@ The `scripts/` folder hosts the schema generator and custom linting logic used i
 ## Contributing
 
 - Regenerate the schemas with `pixi run schemas` if necessary.
+- The Python dependencies of the release workflow are pinned in `uv.lock`. Run `uv lock` after changing the dependency groups in `pyproject.toml`, or `uv lock --upgrade` to update all the pins. The `build` group must match `build-system.requires`, which is checked in `pre-commit`.
 
 ## Related projects
 

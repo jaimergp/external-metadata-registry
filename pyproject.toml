@@ -38,3 +38,14 @@ only-include = ["data", "src"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/external_metadata_registry"]
+
+[dependency-groups]
+# Must match build-system.requires, because the release workflow builds without isolation.
+build = ["hatchling>=1.27", "hatch-vcs"]
+# Everything that runs in the release workflow. Pinned in uv.lock.
+release = [{ include-group = "build" }, "twine"]
+
+[tool.uv]
+# Only used to lock the groups above. Ignore very recent releases, in case they are compromised.
+default-groups = []
+exclude-newer = "7 days"

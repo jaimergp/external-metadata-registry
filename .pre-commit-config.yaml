@@ -52,3 +52,8 @@ repos:
         files: ^data/v[0-9]+/registry\.json$
         # v1 is frozen, and its `definitions` are a list
         exclude: ^data/v1/
+      - id: lint-build-requires
+        name: Lint build requirements
+        language: python
+        entry: python scripts/lint-build-requires.py
+        files: ^pyproject\.toml$
