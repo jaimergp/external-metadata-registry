@@ -66,7 +66,7 @@ The `site.yml` workflow publishes it to Github Pages on every push to `main`. In
 ## Contributing
 
 - Regenerate the schemas with `pixi run schemas` if necessary.
-- Run the `pre-commit` hooks with `pixi run lint`, or `pixi run prek install` to run them on every commit. Their tools are pinned in `pixi.lock`. Run `pixi update` to update them.
+- Run the `pre-commit` hooks with `pixi run lint`, or `pixi run prek install` to run them on every commit. Their tools are pinned in `pixi.lock`. The `update-lockfile.yml` workflow opens a PR to update them every month. Run `pixi update` to do it manually.
 - Build the Python package with `pixi run build`. If you change `build-system.requires` in `pyproject.toml`, update `tool.pixi.feature.release.dependencies` too.
 
 ## Related projects

@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # pixi is not supported, see .github/workflows/update-lockfile.yml.
+  # Do not add `pip` or `uv` here: they would change pyproject.toml, but not pixi.lock.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
